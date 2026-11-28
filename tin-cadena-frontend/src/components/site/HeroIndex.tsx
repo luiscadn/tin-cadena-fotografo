@@ -94,14 +94,14 @@ export const HeroIndex = ({ ready, onCollection }: HeroIndexProps) => {
       gsap.to('[data-hero-fade]', { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out', stagger: 0.08, delay: 1.1 })
       // el fondo se aleja levemente al hacer scroll
       gsap.to('[data-hero-bg]', {
-        yPercent: 12,
+        yPercent: 10,
         scale: 1.06,
         ease: 'none',
         scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
       })
       // el índice se desvanece y sube suave antes de llegar al header fijo
       gsap.fromTo(
-        '[data-hero-content]',
+        '[data-hero-scroll]',
         { opacity: 1, y: 0 },
         {
           opacity: 0,
@@ -118,7 +118,7 @@ export const HeroIndex = ({ ready, onCollection }: HeroIndexProps) => {
   return (
     <section ref={root} data-testid="hero" className="relative isolate h-[100svh] min-h-[640px] overflow-hidden bg-[#0f0e0c] text-[#f4efe4]">
       {/* Fondos apilados */}
-      <div data-hero-bg data-testid="hero-background" className="absolute inset-0">
+      <div data-hero-bg data-testid="hero-background" className="absolute inset-x-0 -top-[6%] h-[118%]">
         {COLLECTIONS.map((c, i) => {
           const pool = pools[i]
           const art = pool[poolIdx[i] % pool.length]
@@ -146,7 +146,9 @@ export const HeroIndex = ({ ready, onCollection }: HeroIndexProps) => {
       </div>
 
       {/* Índice */}
-      <div data-hero-content className="relative z-10 h-full flex flex-col justify-center px-5 sm:px-10 pt-16 pb-24 sm:pb-20 will-change-[opacity,transform]">
+      {/* capa que se desvanece con el scroll (separada de las entradas [data-hero-fade] para no pelear por opacity) */}
+      <div data-hero-scroll className="absolute inset-0 z-10 will-change-[opacity,transform]">
+      <div className="relative h-full flex flex-col justify-center px-5 sm:px-10 pt-16 pb-24 sm:pb-20">
         <p data-hero-fade className="text-[10px] sm:text-[11px] uppercase tracking-[0.35em] text-[#c9c2b4] mb-6 md:pl-[8vw]">
           {COPY.hero.eyebrow}
         </p>
@@ -225,7 +227,6 @@ export const HeroIndex = ({ ready, onCollection }: HeroIndexProps) => {
       {/* Pie del hero */}
       <div
         data-hero-fade
-        data-hero-content
         className="absolute z-10 bottom-0 inset-x-0 px-5 sm:px-8 pb-6 flex justify-between items-end text-[10px] uppercase tracking-[0.25em] text-[#c9c2b4]"
       >
         <span>{STUDIO.location}</span>
@@ -237,6 +238,10 @@ export const HeroIndex = ({ ready, onCollection }: HeroIndexProps) => {
           {String(active + 1).padStart(2, '0')} / {String(COLLECTIONS.length).padStart(2, '0')}
         </span>
       </div>
+      </div>
+
+      {/* borde inferior: funde la foto con el negro del manifiesto, sin línea de corte */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[35vh] bg-gradient-to-b from-transparent to-[#0f0e0c]" />
     </section>
   )
 }

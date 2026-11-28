@@ -5,7 +5,7 @@
 
 import { useLayoutEffect, useRef } from 'react'
 import { Chars } from '../fx/Chars'
-import { gsap, prefersReducedMotion } from '../fx/motion'
+import { gsap, ScrollTrigger, prefersReducedMotion } from '../fx/motion'
 import { COPY, STUDIO } from '../../data/site'
 
 export const Manifesto = () => {
@@ -18,14 +18,15 @@ export const Manifesto = () => {
       // Timeline de duración 1 = progreso normalizado del pin.
       // El texto queda 100 % nítido al 55 % del recorrido y se mantiene así hasta el final:
       // nunca se suelta el pin con letras a medio revelar.
+      // El revelado empieza mientras la sección entra (sin franja muerta de texto apagado)
+      // y el pin solo la sostiene hasta que termina de leerse.
+      ScrollTrigger.create({ trigger: root.current, start: 'top top', end: '+=70%', pin: true, anticipatePin: 1 })
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: root.current,
-          start: 'top top',
-          end: '+=120%',
+          start: 'top 65%',
+          end: () => `+=${window.innerHeight * 1.35}`,
           scrub: 0.3,
-          pin: true,
-          anticipatePin: 1,
           onLeave: () => gsap.set(chars, { opacity: 1, filter: 'none' }),
         },
       })

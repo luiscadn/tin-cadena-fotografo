@@ -9,6 +9,10 @@ import { store, persistor } from './store/store'
 import './styles/globals.css'
 
 
+// antes de montar GSAP/Lenis: el navegador no debe restaurar la posición al recargar
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+if (!location.hash) window.scrollTo(0, 0)
+
 const rootElement = document.getElementById('root')
 
 if (!rootElement) {
