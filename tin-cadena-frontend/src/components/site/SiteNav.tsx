@@ -18,6 +18,18 @@ interface SiteNavProps {
 
 export const SiteNav = ({ cartCount, isAuthenticated, username, onCollection }: SiteNavProps) => {
   const [open, setOpen] = useState(false)
+  // tras el hero, una franja con desenfoque separa el header del contenido
+  const [solid, setSolid] = useState(false)
+  useEffect(() => {
+    const on = () => setSolid(window.scrollY > window.innerHeight * 0.8)
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    window.addEventListener('resize', on)
+    return () => {
+      window.removeEventListener('scroll', on)
+      window.removeEventListener('resize', on)
+    }
+  }, [])
   const toggleRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
 
@@ -71,6 +83,12 @@ export const SiteNav = ({ cartCount, isAuthenticated, username, onCollection }: 
 
   return (
     <>
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none fixed inset-x-0 top-0 z-[119] h-[84px] backdrop-blur-md transition-opacity duration-500 [mask-image:linear-gradient(to_bottom,#000_70%,transparent)] ${
+          solid && !open ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
       <header data-testid="site-nav" className="fixed inset-x-0 top-0 z-[120] mix-blend-difference text-[#f4efe4]">
         <div className="flex items-center justify-between gap-3 px-4 sm:px-8 h-[64px] text-[10px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.22em]">
           <button

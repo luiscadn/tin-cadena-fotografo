@@ -61,15 +61,19 @@ export const Constellation = ({ onOpen }: ConstellationProps) => {
   }, [])
 
   return (
-    <section ref={root} className="relative h-[240vh] bg-[#f4efe4] text-[#0f0e0c] overflow-hidden" aria-label="Selección de obras">
-      <div className="sticky top-0 h-[100svh] flex flex-col items-center justify-center pointer-events-none">
+    <section ref={root} className="relative h-[200vh] bg-[#f4efe4] text-[#0f0e0c] overflow-x-clip [overflow-y:clip]" aria-label="Selección de obras">
+      {/* puente de color: del negro del manifiesto al marfil, sin corte duro */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[45vh] bg-gradient-to-b from-[#0f0e0c] via-[#0f0e0c]/40 to-transparent" />
+      {/* sticky: overflow-clip (no hidden) para no crear un contenedor de scroll que anule el sticky.
+          z-0 bajo las columnas: las fotos pasan por encima del nombre */}
+      <div className="sticky top-0 z-0 h-[100svh] flex flex-col items-center justify-center pointer-events-none">
         <h2 data-name className="font-grotesk font-extrabold uppercase text-[clamp(2.6rem,9vw,9rem)] leading-none tracking-[0.02em] whitespace-nowrap">
           Tin Cadena
         </h2>
         <p className="mt-4 text-[10px] uppercase tracking-[0.35em] text-[#5c5448]">{COPY.constellation.caption}</p>
       </div>
 
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 z-10 pointer-events-none">
         {COLUMNS.map(([left, width, speed], c) => (
           <div
             key={c}

@@ -15,6 +15,8 @@ interface PictureProps {
   eager?: boolean
   fit?: 'cover' | 'contain'
   imgTestId?: string
+  /** sin fundido propio: lo controla el contenedor (evita doble transición) */
+  noFade?: boolean
 }
 
 export const Picture = ({
@@ -27,6 +29,7 @@ export const Picture = ({
   eager = false,
   fit = 'cover',
   imgTestId,
+  noFade = false,
 }: PictureProps) => {
   const art = getArtwork(slug)
   const [loaded, setLoaded] = useState(false)
@@ -44,7 +47,8 @@ export const Picture = ({
         ...style,
       }}
     >
-      <picture>
+      {/* block + h-full: un <picture> inline no propaga la altura y dejaba una franja vacía */}
+      <picture className="block w-full h-full">
         <source type="image/avif" srcSet={srcSet(slug, 'avif')} sizes={sizes} />
         <source type="image/webp" srcSet={srcSet(slug, 'webp')} sizes={sizes} />
         <img
@@ -59,9 +63,9 @@ export const Picture = ({
           fetchpriority={eager ? 'high' : undefined}
           draggable={false}
           onLoad={() => setLoaded(true)}
-          className={`block w-full h-full transition-opacity duration-700 ${
+          className={`block w-full h-full ${noFade ? '' : 'transition-opacity duration-700'} ${
             fit === 'cover' ? 'object-cover' : 'object-contain'
-          } ${loaded ? 'opacity-100' : 'opacity-0'} ${imgClassName}`}
+          } ${noFade || loaded ? 'opacity-100' : 'opacity-0'} ${imgClassName}`}
         />
       </picture>
     </div>

@@ -14,6 +14,7 @@ import { RollText } from '../fx/Chars'
 import { gsap, prefersReducedMotion, scrollToHash } from '../fx/motion'
 
 const DWELL = 6000
+const FADE = 1400
 const INDENTS = ['md:pl-[8vw]', 'md:pl-[20vw]', 'md:pl-[4vw]', 'md:pl-[26vw]']
 
 interface HeroIndexProps {
@@ -39,15 +40,30 @@ export const HeroIndex = ({ ready, onCollection }: HeroIndexProps) => {
     [],
   )
 
+  // al salir del hero el índice se congela: el cambio de obra nunca coincide con el scroll
+  const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
-    if (hovering || prefersReducedMotion()) return
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    if (hovering || scrolled || prefersReducedMotion()) return
     const t = window.setTimeout(() => {
-      setPoolIdx((p) => p.map((v, i) => (i === active ? (v + 1) % Math.min(pools[i].length, 4) : v)))
+      const leaving = active
       setActive((a) => (a + 1) % COLLECTIONS.length)
+      // la obra de la colección saliente se rota cuando ya es invisible (tras el fundido),
+      // no durante: así cada cambio es un único crossfade
+      window.setTimeout(
+        () => setPoolIdx((p) => p.map((v, i) => (i === leaving ? (v + 1) % Math.min(pools[i].length, 4) : v))),
+        FADE + 100,
+      )
       setCycle((c) => c + 1)
     }, DWELL)
     return () => window.clearTimeout(t)
-  }, [active, hovering, cycle, pools])
+  }, [active, hovering, scrolled, cycle, pools])
 
   useLayoutEffect(() => {
     if (!root.current) return
@@ -83,12 +99,24 @@ export const HeroIndex = ({ ready, onCollection }: HeroIndexProps) => {
         ease: 'none',
         scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
       })
+      // el índice se desvanece y sube suave antes de llegar al header fijo
+      gsap.fromTo(
+        '[data-hero-content]',
+        { opacity: 1, y: 0 },
+        {
+          opacity: 0,
+          y: -60,
+          ease: 'none',
+          immediateRender: false,
+          scrollTrigger: { trigger: root.current, start: 'top top', end: '45% top', scrub: true },
+        },
+      )
     }, root)
     return () => ctx.revert()
   }, [ready])
 
   return (
-    <section ref={root} data-testid="hero" className="relative h-[100svh] min-h-[640px] overflow-hidden bg-[#0f0e0c] text-[#f4efe4]">
+    <section ref={root} data-testid="hero" className="relative isolate h-[100svh] min-h-[640px] overflow-hidden bg-[#0f0e0c] text-[#f4efe4]">
       {/* Fondos apilados */}
       <div data-hero-bg data-testid="hero-background" className="absolute inset-0">
         {COLLECTIONS.map((c, i) => {
@@ -97,14 +125,16 @@ export const HeroIndex = ({ ready, onCollection }: HeroIndexProps) => {
           return (
             <div
               key={c.key}
-              className="absolute inset-0 transition-opacity duration-[1400ms]"
-              style={{ opacity: i === active ? 1 : 0, transitionTimingFunction: 'cubic-bezier(0.65, 0, 0.35, 1)' }}
+              className="absolute inset-0 transition-opacity"
+              style={{ opacity: i === active ? 1 : 0, transitionDuration: `${FADE}ms`, transitionTimingFunction: 'cubic-bezier(0.65, 0, 0.35, 1)' }}
               aria-hidden={i !== active}
             >
               <Picture
                 key={art.slug}
                 slug={art.slug}
                 eager={i === 0}
+                noFade
+                sizes="100vw"
                 className={`absolute inset-0 ${i === active ? 'kenburns' : ''}`}
                 alt={`${art.title}, colección ${c.name}`}
               />
@@ -116,7 +146,7 @@ export const HeroIndex = ({ ready, onCollection }: HeroIndexProps) => {
       </div>
 
       {/* Índice */}
-      <div className="relative z-10 h-full flex flex-col justify-center px-5 sm:px-10 pt-16">
+      <div data-hero-content className="relative z-10 h-full flex flex-col justify-center px-5 sm:px-10 pt-16 pb-24 sm:pb-20 will-change-[opacity,transform]">
         <p data-hero-fade className="text-[10px] sm:text-[11px] uppercase tracking-[0.35em] text-[#c9c2b4] mb-6 md:pl-[8vw]">
           {COPY.hero.eyebrow}
         </p>
@@ -163,7 +193,7 @@ export const HeroIndex = ({ ready, onCollection }: HeroIndexProps) => {
                   <span
                     key={`${cycle}-${i === active}`}
                     className={`absolute left-0 -bottom-1 h-px w-full origin-left bg-[#f4efe4]/70 ${
-                      i === active && !hovering ? 'dwell' : 'scale-x-0'
+                      i === active && !hovering && !scrolled ? 'dwell' : 'scale-x-0'
                     }`}
                     style={{ '--dwell': `${DWELL}ms` } as CSSProperties}
                   />
@@ -195,6 +225,7 @@ export const HeroIndex = ({ ready, onCollection }: HeroIndexProps) => {
       {/* Pie del hero */}
       <div
         data-hero-fade
+        data-hero-content
         className="absolute z-10 bottom-0 inset-x-0 px-5 sm:px-8 pb-6 flex justify-between items-end text-[10px] uppercase tracking-[0.25em] text-[#c9c2b4]"
       >
         <span>{STUDIO.location}</span>

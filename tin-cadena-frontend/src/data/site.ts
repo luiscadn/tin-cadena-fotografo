@@ -38,7 +38,7 @@ export const COLLECTIONS: Collection[] = [
       'Hay noches en que la luna sale enorme, roja, y durante cuatro minutos se apoya en los edificios de Brickell como si fuera parte del skyline. Calculo el ángulo, la hora y el lugar con semanas de anticipación. Después, solo queda esperar que el cielo coopere.',
     priceFrom: 2400,
     edition: 12,
-    cover: 'luna-roja-sobre-brickell',
+    cover: 'ascenso-nocturno',
   },
   {
     key: 'plumaje',
