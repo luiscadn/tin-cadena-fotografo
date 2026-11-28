@@ -7,9 +7,11 @@
 //  · Filtro por colección con transición escalonada.
 
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
-import { ARTWORKS, getCollection, type Artwork } from '../../lib/gallery'
+import { ARTWORKS, type Artwork } from '../../lib/gallery'
 import { minPrice, formatUSD } from '../../lib/pricing'
-import { COLLECTIONS, COPY, type CollectionKey } from '../../data/site'
+import { type CollectionKey } from '../../data/site'
+import { useSite } from '../../hooks/useSite'
+import { useI18n } from '../../i18n'
 import { Picture } from '../fx/Picture'
 import { gsap, isTouch, prefersReducedMotion } from '../fx/motion'
 
@@ -32,6 +34,8 @@ interface ArchiveProps {
 }
 
 export const Archive = ({ filter, setFilter, onOpen }: ArchiveProps) => {
+  const { t } = useI18n()
+  const { COLLECTIONS, COPY, getCollection } = useSite()
   const root = useRef<HTMLElement>(null)
   const preview = useRef<HTMLLIElement>(null)
   const [view, setView] = useState<'mosaic' | 'list'>('mosaic')
@@ -84,8 +88,8 @@ export const Archive = ({ filter, setFilter, onOpen }: ArchiveProps) => {
 
       {/* Barra de filtros + vista */}
       <div className="sticky top-[64px] z-20 -mx-5 sm:-mx-8 px-5 sm:px-8 py-1 mb-14 bg-[#0f0e0c]/90 backdrop-blur-md border-y border-[#f4efe4]/10 flex items-center justify-between gap-6">
-        <div className="flex items-center gap-5 overflow-x-auto no-scrollbar text-[10px] sm:text-[11px] uppercase tracking-[0.2em]" role="group" aria-label="Filtrar por colección">
-          {[{ key: 'all' as const, name: 'Todas', index: '00' }, ...COLLECTIONS].map((c) => (
+        <div className="flex items-center gap-5 overflow-x-auto no-scrollbar text-[10px] sm:text-[11px] uppercase tracking-[0.2em]" role="group" aria-label={t('ui.archive.filter')}>
+          {[{ key: 'all' as const, name: t('ui.archive.all'), index: '00' }, ...COLLECTIONS].map((c) => (
             <button
               key={c.key}
               type="button"
@@ -103,15 +107,15 @@ export const Archive = ({ filter, setFilter, onOpen }: ArchiveProps) => {
           ))}
         </div>
         <div className="flex items-center gap-4 text-[10px] uppercase tracking-[0.2em] shrink-0">
-          <div className="hidden sm:flex items-center gap-4" role="group" aria-label="Vista">
+          <div className="hidden sm:flex items-center gap-4" role="group" aria-label={t('ui.archive.view')}>
             {(['mosaic', 'list'] as const).map((v) => (
               <button key={v} type="button" onClick={() => setView(v)} aria-pressed={view === v} className={tabBtn(view === v)}>
-                {v === 'mosaic' ? 'Mosaico' : 'Lista'}
+                {v === 'mosaic' ? t('ui.archive.mosaic') : t('ui.archive.list')}
               </button>
             ))}
           </div>
           <span className="font-mono text-[#a49c8e]">
-            <span className="sr-only">Obras: </span>
+            <span className="sr-only">{t('ui.archive.works')}</span>
             <span data-testid="archive-count">{items.length}</span>
           </span>
         </div>
@@ -133,10 +137,10 @@ export const Archive = ({ filter, setFilter, onOpen }: ArchiveProps) => {
                   data-testid="artwork-tile"
                   data-slug={art.slug}
                   data-collection={art.collection}
-                  data-cursor="Ver"
+                  data-cursor={t('ui.cursor.view')}
                   onClick={(e) => onOpen(art, e.currentTarget)}
                   className="block w-full text-left group focus-ring"
-                  aria-label={`Ver ${art.title}`}
+                  aria-label={t('ui.archive.viewArt', { title: art.title })}
                 >
                   <div data-tile className="overflow-hidden">
                     <Picture
@@ -177,7 +181,7 @@ export const Archive = ({ filter, setFilter, onOpen }: ArchiveProps) => {
                   <span className="hidden md:block col-span-2 text-[10px] uppercase tracking-[0.2em] text-[#c9c2b4]">{col.name}</span>
                   <span className="hidden md:block col-span-2 text-[10px] uppercase tracking-[0.2em] text-[#a49c8e]">{art.location ?? '—'}</span>
                   <span className="hidden md:block col-span-2 text-right font-mono text-xs text-[#c9c2b4]">
-                    desde <span data-testid="price-from">{formatUSD(minPrice(col.priceFrom))}</span>
+                    {t('ui.archive.from')} <span data-testid="price-from">{formatUSD(minPrice(col.priceFrom))}</span>
                   </span>
                 </button>
               </li>

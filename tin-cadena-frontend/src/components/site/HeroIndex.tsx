@@ -7,7 +7,9 @@
 //  · entrada: cada letra sube desde una máscara con stagger (expo.out)
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import { COLLECTIONS, COPY, STUDIO } from '../../data/site'
+import { COLLECTIONS } from '../../data/site'
+import { useSite } from '../../hooks/useSite'
+import { useI18n } from '../../i18n'
 import { byCollection } from '../../lib/gallery'
 import { Picture } from '../fx/Picture'
 import { RollText } from '../fx/Chars'
@@ -23,6 +25,9 @@ interface HeroIndexProps {
 }
 
 export const HeroIndex = ({ ready, onCollection }: HeroIndexProps) => {
+  const { t } = useI18n()
+  const site = useSite()
+  const { COPY, STUDIO } = site
   const root = useRef<HTMLElement>(null)
   const [active, setActive] = useState(0)
   const [hovering, setHovering] = useState(false)
@@ -136,7 +141,7 @@ export const HeroIndex = ({ ready, onCollection }: HeroIndexProps) => {
                 noFade
                 sizes="100vw"
                 className={`absolute inset-0 ${i === active ? 'kenburns' : ''}`}
-                alt={`${art.title}, colección ${c.name}`}
+                alt={t('ui.hero.collectionAlt', { title: art.title, name: site.COLLECTIONS[i].name })}
               />
             </div>
           )
@@ -154,11 +159,11 @@ export const HeroIndex = ({ ready, onCollection }: HeroIndexProps) => {
         </p>
 
         <ul className="space-y-1 sm:space-y-2" onMouseLeave={() => setHovering(false)}>
-          {COLLECTIONS.map((c, i) => (
+          {site.COLLECTIONS.map((c, i) => (
             <li key={c.key} className={INDENTS[i]}>
               <button
                 type="button"
-                data-cursor="Explorar"
+                data-cursor={t('ui.cursor.explore')}
                 data-testid="hero-collection"
                 data-active={i === active}
                 aria-label={`${c.name}: ${c.tagline}`}
@@ -232,7 +237,7 @@ export const HeroIndex = ({ ready, onCollection }: HeroIndexProps) => {
         <span>{STUDIO.location}</span>
         <span className="hidden sm:flex items-center gap-3">
           <span className="block w-px h-8 bg-current animate-scrollhint origin-top" />
-          Desliza
+          {t('ui.hero.scroll')}
         </span>
         <span className="font-mono tabular-nums">
           {String(active + 1).padStart(2, '0')} / {String(COLLECTIONS.length).padStart(2, '0')}

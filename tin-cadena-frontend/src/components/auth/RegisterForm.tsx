@@ -1,7 +1,9 @@
 // src/components/auth/RegisterForm.tsx
 
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { useI18n } from '../../i18n'
+import { AuthLayout, Field, FormError, SubmitButton, SwitchLink } from './AuthLayout'
 import axios from 'axios'
 import api from '@services/api'
 import { ENDPOINTS } from '@utils/constants'
@@ -9,6 +11,7 @@ import type { RegisterPayload } from '@services/auth.service'
 
 export const RegisterForm = () => {
   const navigate = useNavigate()
+  const { t } = useI18n()
   const [formData, setFormData] = useState<RegisterPayload>({
     username: '',
     email: '',
@@ -18,7 +21,6 @@ export const RegisterForm = () => {
   })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [showPassword, setShowPassword] = useState(false)
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target
@@ -47,12 +49,12 @@ export const RegisterForm = () => {
         setError(
           typeof serverMessage === 'string'
             ? serverMessage
-            : 'Error en el registro. Verifica los datos ingresados.',
+            : t('auth.errors.register'),
         )
       } else if (err instanceof Error) {
         setError(err.message)
       } else {
-        setError('Error en el registro. Intenta de nuevo.')
+        setError(t('auth.errors.generic'))
       }
     } finally {
       setLoading(false)
@@ -60,138 +62,20 @@ export const RegisterForm = () => {
   }
 
   return (
-    <main className="pm-auth-page">
-      <section className="pm-auth-card">
-        <div className="pm-brand">
-          <i className="bi bi-camera2 pm-brand-icon"></i>
-          <h1 className="pm-brand-title">TIN CADENA</h1>
-          <p className="pm-brand-subtitle">
-            FINE ART PHOTOGRAPHY · MIAMI
-          </p>
+    <AuthLayout slug="danza-de-fuego" title={t('auth.register.title')} lead={t('auth.register.lead')} metaTitle={t('meta.registerTitle')}>
+      {error && <FormError>{error}</FormError>}
+      <form onSubmit={handleSubmit} className="space-y-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-6">
+          <Field id="firstName" label={t('auth.firstName')} type="text" placeholder={t('auth.register.firstNamePh')} autoComplete="given-name" value={formData.firstName} onChange={handleChange} required disabled={loading} />
+          <Field id="lastName" label={t('auth.lastName')} type="text" placeholder={t('auth.register.lastNamePh')} autoComplete="family-name" value={formData.lastName} onChange={handleChange} required disabled={loading} />
         </div>
-
-        {error && (
-          <div className="pm-alert pm-alert-error">
-            <i className="bi bi-exclamation-circle"></i>
-            <span>{error}</span>
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-3">
-          <div className="grid grid-cols-2 gap-3">
-            <div className="pm-form-group" style={{ marginBottom: 0 }}>
-              <label htmlFor="firstName" className="pm-form-label">
-                Nombre
-              </label>
-              <input
-                id="firstName"
-                name="firstName"
-                type="text"
-                className="pm-form-control"
-                placeholder="Nombre"
-                value={formData.firstName}
-                onChange={handleChange}
-                required
-                disabled={loading}
-              />
-            </div>
-
-            <div className="pm-form-group" style={{ marginBottom: 0 }}>
-              <label htmlFor="lastName" className="pm-form-label">
-                Apellido
-              </label>
-              <input
-                id="lastName"
-                name="lastName"
-                type="text"
-                className="pm-form-control"
-                placeholder="Apellido"
-                value={formData.lastName}
-                onChange={handleChange}
-                required
-                disabled={loading}
-              />
-            </div>
-          </div>
-
-          <div className="pm-form-group">
-            <label htmlFor="username" className="pm-form-label">
-              Usuario
-            </label>
-            <input
-              id="username"
-              name="username"
-              type="text"
-              className="pm-form-control"
-              placeholder="Elige un nombre de usuario"
-              value={formData.username}
-              onChange={handleChange}
-              required
-              disabled={loading}
-            />
-          </div>
-
-          <div className="pm-form-group">
-            <label htmlFor="email" className="pm-form-label">
-              Correo electrónico
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              className="pm-form-control"
-              placeholder="tu@email.com"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              disabled={loading}
-            />
-          </div>
-
-          <div className="pm-form-group">
-            <label htmlFor="password" className="pm-form-label">
-              Contraseña
-            </label>
-            <div className="pm-password-wrapper">
-              <input
-                id="password"
-                name="password"
-                type={showPassword ? 'text' : 'password'}
-                className="pm-form-control"
-                placeholder="Mínimo 6 caracteres"
-                value={formData.password}
-                onChange={handleChange}
-                required
-                disabled={loading}
-              />
-              <button
-                type="button"
-                className="pm-password-button"
-                onClick={() => setShowPassword((prev) => !prev)}
-              >
-                {showPassword ? 'Ocultar' : 'Ver'}
-              </button>
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            className="pm-btn pm-btn-primary pm-btn-full"
-            disabled={loading}
-            style={{ marginTop: '1.25rem' }}
-          >
-            {loading ? 'Creando cuenta...' : 'Crear Cuenta'}
-          </button>
-        </form>
-
-        <div className="pm-auth-footer">
-          ¿Ya tienes cuenta?{' '}
-          <Link to="/login" className="pm-link">
-            Iniciar Sesión
-          </Link>
-        </div>
-      </section>
-    </main>
+        <Field id="username" label={t('auth.username')} type="text" placeholder={t('auth.register.usernamePh')} autoComplete="username" value={formData.username} onChange={handleChange} required disabled={loading} />
+        <Field id="email" label={t('auth.email')} type="email" placeholder={t('auth.register.emailPh')} autoComplete="email" value={formData.email} onChange={handleChange} required disabled={loading} />
+        <Field id="password" label={t('auth.password')} reveal placeholder={t('auth.register.passwordPh')} autoComplete="new-password" value={formData.password} onChange={handleChange} required disabled={loading} />
+        <SubmitButton loading={loading} label={t('auth.register.submit')} loadingLabel={t('auth.register.loading')} />
+      </form>
+      <SwitchLink text={t('auth.register.switch')} to="/login" label={t('auth.register.switchLink')} />
+    </AuthLayout>
   )
 }
 

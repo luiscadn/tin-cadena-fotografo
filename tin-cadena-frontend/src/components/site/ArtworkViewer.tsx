@@ -9,13 +9,15 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { byCollection, getCollection, imageUrl, srcSet, type Artwork } from '../../lib/gallery'
+import { byCollection, imageUrl, srcSet, type Artwork } from '../../lib/gallery'
 import { formatUSD, minPrice, type Material, type Size } from '../../lib/pricing'
 import { Picture } from '../fx/Picture'
 import { gsap, lockScroll, prefersReducedMotion } from '../fx/motion'
 import { Configurator } from './Configurator'
 import { RoomScene } from './RoomScene'
 import { useAuth } from '../../hooks'
+import { useSite } from '../../hooks/useSite'
+import { useI18n } from '../../i18n'
 
 interface ArtworkViewerProps {
   art: Artwork
@@ -26,6 +28,8 @@ interface ArtworkViewerProps {
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
 
 export const ArtworkViewer = ({ art: initial, onClose, returnFocusTo }: ArtworkViewerProps) => {
+  const { t } = useI18n()
+  const { getCollection } = useSite()
   const root = useRef<HTMLDivElement>(null)
   const rail = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
@@ -176,7 +180,7 @@ export const ArtworkViewer = ({ art: initial, onClose, returnFocusTo }: ArtworkV
       data-lenis-prevent
     >
       {/* Riel */}
-      <div ref={rail} className="hidden md:block w-[150px] shrink-0 overflow-y-auto no-scrollbar py-[40vh] pl-4" aria-label="Obras de la colección">
+      <div ref={rail} className="hidden md:block w-[150px] shrink-0 overflow-y-auto no-scrollbar py-[40vh] pl-4" aria-label={t('ui.viewer.rail')}>
         {siblings.map((s) => (
           <button
             key={s.slug}
@@ -184,7 +188,7 @@ export const ArtworkViewer = ({ art: initial, onClose, returnFocusTo }: ArtworkV
             data-slug={s.slug}
             onClick={() => setArt(s)}
             className={`block w-[84px] mb-4 transition-opacity duration-300 focus-ring ${s.slug === art.slug ? 'opacity-100' : 'opacity-50 hover:opacity-80'}`}
-            aria-label={`Ver ${s.title}`}
+            aria-label={t('ui.archive.viewArt', { title: s.title })}
             aria-current={s.slug === art.slug}
           >
             <Picture slug={s.slug} alt="" sizes="84px" style={{ aspectRatio: String(s.ratio) }} />
@@ -207,16 +211,16 @@ export const ArtworkViewer = ({ art: initial, onClose, returnFocusTo }: ArtworkV
             <button type="button" onClick={() => setMode((m) => (m === 'view' ? 'room' : 'view'))} className={linkBtn}>
               {mode === 'view' ? (
                 <>
-                  <span className="sr-only sm:not-sr-only">Ver en una </span>sala
+                  <span className="sr-only sm:not-sr-only">{t('ui.viewer.seeIn')}</span>{t('ui.viewer.room')}
                 </>
               ) : (
                 <>
-                  <span className="sr-only sm:not-sr-only">Ver la </span>obra
+                  <span className="sr-only sm:not-sr-only">{t('ui.viewer.seeThe')}</span>{t('ui.viewer.work')}
                 </>
               )}
             </button>
-            <button type="button" data-autofocus onClick={close} className={linkBtn} aria-label="Cerrar visor">
-              <span className="hidden sm:inline">Cerrar </span>✕
+            <button type="button" data-autofocus onClick={close} className={linkBtn} aria-label={t('ui.viewer.closeViewer')}>
+              <span className="hidden sm:inline">{t('ui.viewer.close')} </span>✕
             </button>
           </div>
         </div>
@@ -249,26 +253,26 @@ export const ArtworkViewer = ({ art: initial, onClose, returnFocusTo }: ArtworkV
 
         <div className="flex items-center justify-between px-5 sm:px-8 pb-3 lg:pb-5 text-[#0f0e0c]">
           <button type="button" onClick={() => step(-1)} className={linkBtn}>
-            ← Anterior
+            ← {t('ui.viewer.prev')}
           </button>
           <span data-testid="viewer-counter" className="font-mono text-xs tabular-nums">
             {counter}
           </span>
           <button type="button" onClick={() => step(1)} className={linkBtn}>
-            Siguiente →
+            {t('ui.viewer.next')} →
           </button>
         </div>
 
         {/* Barra mobile */}
         <div className="lg:hidden flex items-center justify-between gap-4 border-t border-[#0f0e0c]/10 bg-[#f4efe4] px-5 py-3">
-          <p className="font-mono text-xs text-[#4a433a] min-w-0 truncate">desde {formatUSD(minPrice(col.priceFrom))}</p>
+          <p className="font-mono text-xs text-[#4a433a] min-w-0 truncate">{t('ui.archive.from')} {formatUSD(minPrice(col.priceFrom))}</p>
           <button
             type="button"
             data-testid="purchase-open"
             onClick={() => setSheet(true)}
             className="shrink-0 min-h-[44px] bg-[#0f0e0c] text-[#f4efe4] px-5 text-[10px] uppercase tracking-[0.2em] focus-ring"
           >
-            Adquirir
+            {t('ui.viewer.acquire')}
           </button>
         </div>
       </div>
@@ -276,12 +280,12 @@ export const ArtworkViewer = ({ art: initial, onClose, returnFocusTo }: ArtworkV
       {/* Ficha + compra */}
       <aside
         data-testid="purchase-panel"
-        aria-label="Adquirir obra"
+        aria-label={t('ui.viewer.acquireWork')}
         className={`${sheet ? 'flex' : 'hidden'} lg:flex fixed lg:static inset-x-0 bottom-0 z-10 max-h-[85svh] lg:max-h-none w-full lg:w-[400px] shrink-0 flex-col bg-[#161411] text-[#f4efe4] overflow-y-auto overscroll-contain`}
       >
         <div className="lg:hidden sticky top-0 z-10 flex justify-end bg-[#161411]">
           <button type="button" onClick={() => setSheet(false)} className={`${linkBtn} px-5`}>
-            Cerrar ✕
+            {t('ui.viewer.close')} ✕
           </button>
         </div>
         <div className="p-6 lg:p-8 space-y-6">
@@ -290,7 +294,7 @@ export const ArtworkViewer = ({ art: initial, onClose, returnFocusTo }: ArtworkV
               {art.title}
             </p>
             <p className="mt-3 text-[10px] uppercase tracking-[0.25em] text-[#a49c8e]">
-              {art.location ?? col.name} · Edición de {col.edition}
+              {art.location ?? col.name} · {t('ui.viewer.edition', { n: col.edition })}
             </p>
           </div>
           <p data-v-fade className="font-serif-text text-[17px] leading-relaxed text-[#c9c2b4]">
@@ -301,11 +305,11 @@ export const ArtworkViewer = ({ art: initial, onClose, returnFocusTo }: ArtworkV
           </div>
           {!isAuthenticated && (
             <p data-v-fade className="text-xs text-[#a49c8e]">
-              Para registrar el certificado a su nombre,{' '}
+              {t('ui.viewer.certBefore')}{' '}
               <Link to="/login" className="underline underline-offset-4 text-[#f4efe4] hover:text-[#e0633a] focus-ring">
-                inicie sesión
+                {t('ui.viewer.certLink')}
               </Link>{' '}
-              antes de pagar.
+              {t('ui.viewer.certAfter')}
             </p>
           )}
         </div>

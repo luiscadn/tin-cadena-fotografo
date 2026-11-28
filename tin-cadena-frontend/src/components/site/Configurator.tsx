@@ -20,6 +20,7 @@ import {
   type Size,
 } from '../../lib/pricing'
 import { RadioGroup } from './RadioGroup'
+import { useI18n } from '../../i18n'
 
 interface ConfiguratorProps {
   art: Artwork
@@ -34,6 +35,7 @@ const optionBase =
   'w-full min-h-[44px] text-left border transition-colors duration-300 focus-ring'
 
 export const Configurator = ({ art, basePrice, material, size, onMaterial, onSize }: ConfiguratorProps) => {
+  const { t } = useI18n()
   const { add } = useCart()
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
@@ -60,12 +62,12 @@ export const Configurator = ({ art, basePrice, material, size, onMaterial, onSiz
 
   return (
     <div data-testid="configurator" className="space-y-7 text-[#f4efe4]">
-      <h3 className="font-display text-2xl leading-none">Configure su obra</h3>
+      <h3 className="font-display text-2xl leading-none">{t('ui.configurator.title')}</h3>
 
       <fieldset className="space-y-3 min-w-0">
-        <legend className="text-[10px] uppercase tracking-[0.25em] text-[#a49c8e] mb-3">Material</legend>
+        <legend className="text-[10px] uppercase tracking-[0.25em] text-[#a49c8e] mb-3">{t('ui.configurator.material')}</legend>
         <RadioGroup<Material>
-          label="Material"
+          label={t('ui.configurator.material')}
           testId="material-group"
           value={material}
           onChange={onMaterial}
@@ -82,7 +84,7 @@ export const Configurator = ({ art, basePrice, material, size, onMaterial, onSiz
                 <span className="min-w-0">
                   <span className="block text-sm break-words">{m.name}</span>
                   <span className="block text-xs text-[#a49c8e] break-words">
-                    {m.detail} · +{Math.round(m.surcharge * 100)}%
+                    {t(`ui.configurator.materials.${m.id}`)} · +{Math.round(m.surcharge * 100)}%
                   </span>
                 </span>
               </span>
@@ -95,9 +97,9 @@ export const Configurator = ({ art, basePrice, material, size, onMaterial, onSiz
       </fieldset>
 
       <fieldset className="space-y-3 min-w-0">
-        <legend className="text-[10px] uppercase tracking-[0.25em] text-[#a49c8e] mb-3">Formato</legend>
+        <legend className="text-[10px] uppercase tracking-[0.25em] text-[#a49c8e] mb-3">{t('ui.configurator.size')}</legend>
         <RadioGroup<Size>
-          label="Formato"
+          label={t('ui.configurator.size')}
           testId="size-group"
           value={size}
           onChange={onSize}
@@ -122,11 +124,11 @@ export const Configurator = ({ art, basePrice, material, size, onMaterial, onSiz
 
       <div className="border-t border-[#f4efe4]/10 pt-5 space-y-2 font-mono text-xs text-[#c9c2b4]">
         <div className="flex justify-between gap-4">
-          <span>Obra base</span>
+          <span>{t('ui.configurator.base')}</span>
           <span>{formatUSD(basePrice)}</span>
         </div>
         <div className="flex justify-between gap-4">
-          <span>Formato {size}</span>
+          <span>{t('ui.configurator.sizeRow', { size })}</span>
           <span>×{SIZES.find((s) => s.id === size)!.multiplier}</span>
         </div>
         <div className="flex justify-between gap-4">
@@ -137,18 +139,18 @@ export const Configurator = ({ art, basePrice, material, size, onMaterial, onSiz
 
       <div className="flex items-end justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-[10px] uppercase tracking-[0.25em] text-[#a49c8e] mb-1">Total</p>
+          <p className="text-[10px] uppercase tracking-[0.25em] text-[#a49c8e] mb-1">{t('ui.configurator.total')}</p>
           <p data-testid="price-total" className="font-mono text-2xl text-[#f4efe4] tabular-nums" aria-live="polite">
             {formatUSD(total)}
           </p>
         </div>
-        <div className="flex items-center border border-[#f4efe4]/15" role="group" aria-label="Cantidad">
+        <div className="flex items-center border border-[#f4efe4]/15" role="group" aria-label={t('ui.configurator.qty')}>
           <button
             type="button"
             data-testid="quantity-decrease"
             onClick={() => setQty((q) => Math.max(QTY_MIN, q - 1))}
             disabled={qty <= QTY_MIN}
-            aria-label="Disminuir cantidad"
+            aria-label={t('ui.configurator.dec')}
             className="w-11 h-11 text-lg text-[#f4efe4] disabled:text-[#7d7569] focus-ring"
           >
             −
@@ -161,7 +163,7 @@ export const Configurator = ({ art, basePrice, material, size, onMaterial, onSiz
             data-testid="quantity-increase"
             onClick={() => setQty((q) => Math.min(QTY_MAX, q + 1))}
             disabled={qty >= QTY_MAX}
-            aria-label="Aumentar cantidad"
+            aria-label={t('ui.configurator.inc')}
             className="w-11 h-11 text-lg text-[#f4efe4] disabled:text-[#7d7569] focus-ring"
           >
             +
@@ -175,11 +177,11 @@ export const Configurator = ({ art, basePrice, material, size, onMaterial, onSiz
         onClick={addToCart}
         className="w-full min-h-[52px] bg-[#f4efe4] text-[#0f0e0c] text-[11px] uppercase tracking-[0.25em] hover:bg-[#e0633a] transition-colors duration-500 focus-ring"
       >
-        Añadir a la colección
+        {t('ui.configurator.add')}
       </button>
 
       <p role="status" className={`text-xs text-[#c9c2b4] min-h-[1rem] transition-opacity ${added ? 'opacity-100' : 'opacity-0'}`}>
-        {added ? `Añadida a su bolsa: ${qty} × ${art.title}` : ''}
+        {added ? t('ui.configurator.added', { qty, title: art.title }) : ''}
       </p>
     </div>
   )

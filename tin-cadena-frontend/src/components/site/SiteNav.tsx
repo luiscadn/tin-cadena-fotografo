@@ -5,7 +5,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { COLLECTIONS, STUDIO } from '../../data/site'
+import { useSite } from '../../hooks/useSite'
+import { LangSwitch, useI18n } from '../../i18n'
 import { lockScroll, scrollToHash } from '../fx/motion'
 import { RollText } from '../fx/Chars'
 
@@ -17,6 +18,8 @@ interface SiteNavProps {
 }
 
 export const SiteNav = ({ cartCount, isAuthenticated, username, onCollection }: SiteNavProps) => {
+  const { t } = useI18n()
+  const { COLLECTIONS, STUDIO } = useSite()
   const [open, setOpen] = useState(false)
   // tras el hero, una franja con desenfoque separa el header del contenido
   const [solid, setSolid] = useState(false)
@@ -74,11 +77,11 @@ export const SiteNav = ({ cartCount, isAuthenticated, username, onCollection }: 
   }
 
   const secondary = [
-    { label: 'Retratos', hash: '#retratos' },
-    { label: 'Bodas', hash: '#bodas' },
-    { label: 'Ver en su sala', hash: '#sala' },
-    { label: 'Estudio', hash: '#estudio' },
-    { label: 'Contacto', hash: '#contacto' },
+    { label: t('ui.nav.portraits'), hash: '#retratos' },
+    { label: t('ui.nav.weddings'), hash: '#bodas' },
+    { label: t('ui.nav.room'), hash: '#sala' },
+    { label: t('ui.nav.studio'), hash: '#estudio' },
+    { label: t('ui.nav.contact'), hash: '#contacto' },
   ]
 
   return (
@@ -108,19 +111,20 @@ export const SiteNav = ({ cartCount, isAuthenticated, username, onCollection }: 
                 className={`absolute left-0 right-0 h-px bg-current transition-transform duration-500 ${open ? 'top-[3px] -rotate-45' : 'top-[6px]'}`}
               />
             </span>
-            <RollText text={open ? 'Cerrar' : 'Menú'} />
+            <RollText text={open ? t('ui.nav.close') : t('ui.nav.menu')} />
           </button>
 
-          <Link to="/" className="font-display normal-case tracking-[0.04em] text-[20px] sm:text-[26px] leading-none focus-ring" aria-label="Tin Cadena, inicio">
+          <Link to="/" className="font-display normal-case tracking-[0.04em] text-[20px] sm:text-[26px] leading-none focus-ring" aria-label={t('ui.nav.home')}>
             Tin Cadena<span className="text-ember">.</span>
           </Link>
 
-          <nav className="flex items-center gap-3 sm:gap-7" aria-label="Cuenta">
+          <nav className="flex items-center gap-3 sm:gap-7" aria-label={t('ui.nav.account')}>
+            <LangSwitch className="hidden sm:flex" />
             <Link to={isAuthenticated ? '/dashboard' : '/login'} className="hover-roll min-h-[44px] flex items-center focus-ring">
-              <RollText text={isAuthenticated ? (username ?? 'Mi panel') : 'Ingresar'} />
+              <RollText text={isAuthenticated ? (username ?? t('ui.nav.panel')) : t('ui.nav.login')} />
             </Link>
-            <Link to="/checkout" className="hover-roll flex items-center gap-2 min-h-[44px] focus-ring" aria-label={`Bolsa, ${cartCount} artículos`}>
-              <RollText text="Bolsa" />
+            <Link to="/checkout" className="hover-roll flex items-center gap-2 min-h-[44px] focus-ring" aria-label={t('ui.nav.bagLabel', { n: cartCount })}>
+              <RollText text={t('ui.nav.bag')} />
               <span className="font-mono tabular-nums opacity-70">(<span data-testid="cart-count">{cartCount}</span>)</span>
             </Link>
           </nav>
@@ -133,7 +137,7 @@ export const SiteNav = ({ cartCount, isAuthenticated, username, onCollection }: 
         data-testid="site-menu"
         role="dialog"
         aria-modal="true"
-        aria-label="Menú"
+        aria-label={t('ui.nav.menu')}
         className={`menu fixed inset-0 z-[110] bg-[#0f0e0c] text-[#f4efe4] ${open ? 'is-open' : ''}`}
         aria-hidden={!open}
         inert={!open}
@@ -189,8 +193,9 @@ export const SiteNav = ({ cartCount, isAuthenticated, username, onCollection }: 
             <span>{STUDIO.location}</span>
             <span>{STUDIO.coords}</span>
             <a href={`mailto:${STUDIO.email}`} className="hover:text-[#f4efe4] transition-colors focus-ring">
-              Escríbanos
+              {t('ui.nav.write')}
             </a>
+            <LangSwitch className="sm:hidden -my-3" />
           </div>
         </div>
       </div>

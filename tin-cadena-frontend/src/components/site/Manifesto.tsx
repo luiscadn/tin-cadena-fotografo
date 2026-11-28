@@ -6,9 +6,12 @@
 import { useLayoutEffect, useRef } from 'react'
 import { Chars } from '../fx/Chars'
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../fx/motion'
-import { COPY, STUDIO } from '../../data/site'
+import { useSite } from '../../hooks/useSite'
+import { useI18n } from '../../i18n'
 
 export const Manifesto = () => {
+  const { t } = useI18n()
+  const { COPY, STUDIO } = useSite()
   const root = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
@@ -44,11 +47,11 @@ export const Manifesto = () => {
     <section ref={root} className="relative isolate z-0 min-h-[100svh] flex items-center bg-[#0f0e0c] text-[#f4efe4] px-5 sm:px-10">
       <div className="w-full max-w-5xl mx-auto">
         <div className="flex justify-between text-[10px] uppercase tracking-[0.3em] text-[#a49c8e] mb-10">
-          <span>Manifiesto</span>
+          <span>{t('ui.manifesto.label')}</span>
           <span>{STUDIO.coords}</span>
         </div>
         <p className="font-display text-[clamp(1.7rem,3.6vw,3.3rem)] leading-[1.22] text-balance">
-          <Chars text={COPY.manifesto} />
+          <Chars key={COPY.manifesto} text={COPY.manifesto} />
         </p>
         <p className="mt-10 font-script text-3xl text-[#c9c2b4]">— Tin Cadena</p>
       </div>

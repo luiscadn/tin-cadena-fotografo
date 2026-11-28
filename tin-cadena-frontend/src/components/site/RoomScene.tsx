@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from 'react'
 import { imageUrl, srcSet, type Artwork } from '../../lib/gallery'
 import { SIZES, dimensionsFor, type Material, type Size } from '../../lib/pricing'
 import { RadioGroup } from './RadioGroup'
+import { useI18n } from '../../i18n'
 
 type Room = 'sala' | 'lobby'
 
@@ -39,6 +40,7 @@ interface RoomSceneProps {
 }
 
 export const RoomScene = ({ art, material, size }: RoomSceneProps) => {
+  const { t } = useI18n()
   const [room, setRoom] = useState<Room>('sala')
   // la obra solo se anima cuando cambia el formato o el ambiente (no al redimensionar)
   const [animating, setAnimating] = useState(false)
@@ -81,14 +83,14 @@ export const RoomScene = ({ art, material, size }: RoomSceneProps) => {
   return (
     <div data-testid="room-view" className="text-[#f4efe4]">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <p className="text-[10px] uppercase tracking-[0.25em] text-[#a49c8e]">Simulación a escala</p>
+        <p className="text-[10px] uppercase tracking-[0.25em] text-[#a49c8e]">{t('ui.room.scale')}</p>
         <RadioGroup<Room>
-          label="Ambiente"
+          label={t('ui.room.ambience')}
           testId="room-switch"
           value={room}
           onChange={setRoom}
           className="inline-flex border border-[#f4efe4]/20"
-          options={(Object.keys(ROOMS) as Room[]).map((r) => ({ value: r, label: ROOMS[r].label }))}
+          options={(Object.keys(ROOMS) as Room[]).map((r) => ({ value: r, label: t(`ui.room.${r}`) }))}
           optionClassName={(checked) =>
             `min-h-[44px] px-5 text-[10px] uppercase tracking-[0.25em] transition-colors focus-ring ${
               checked ? 'bg-[#f4efe4] text-[#0f0e0c]' : 'text-[#c9c2b4] hover:text-[#f4efe4]'
@@ -130,7 +132,7 @@ export const RoomScene = ({ art, material, size }: RoomSceneProps) => {
                 src={imageUrl(art.slug, 640)}
                 srcSet={srcSet(art.slug, 'webp')}
                 sizes={`${Math.ceil(imgW * 100)}vw`}
-                alt={`${art.title} en ${ROOMS[room].label.toLowerCase()}, formato ${size}`}
+                alt={t('ui.room.alt', { title: art.title, room: t(`ui.room.${room}`).toLowerCase(), size })}
                 width={Math.round(imgW * 1000)}
                 height={Math.round(imgH * 1000)}
                 className="block w-full h-full object-contain"

@@ -6,7 +6,8 @@
 
 import { useLayoutEffect, useMemo, useRef, type CSSProperties } from 'react'
 import { ARTWORKS, type Artwork } from '../../lib/gallery'
-import { COPY } from '../../data/site'
+import { useSite } from '../../hooks/useSite'
+import { useI18n } from '../../i18n'
 import { Picture } from '../fx/Picture'
 import { gsap, prefersReducedMotion } from '../fx/motion'
 
@@ -24,6 +25,8 @@ interface ConstellationProps {
 }
 
 export const Constellation = ({ onOpen }: ConstellationProps) => {
+  const { t } = useI18n()
+  const { COPY } = useSite()
   const root = useRef<HTMLElement>(null)
 
   // reparte las obras entre columnas alternando colecciones
@@ -61,7 +64,7 @@ export const Constellation = ({ onOpen }: ConstellationProps) => {
   }, [])
 
   return (
-    <section ref={root} className="relative h-[200vh] bg-[#f4efe4] text-[#0f0e0c] overflow-x-clip [overflow-y:clip]" aria-label="Selección de obras">
+    <section ref={root} className="relative h-[200vh] bg-[#f4efe4] text-[#0f0e0c] overflow-x-clip [overflow-y:clip]" aria-label={t('ui.constellation.label')}>
       {/* puente de color: del negro del manifiesto al marfil, sin corte duro */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[45vh] bg-gradient-to-b from-[#0f0e0c] via-[#0f0e0c]/40 to-transparent" />
       {/* sticky: overflow-clip (no hidden) para no crear un contenedor de scroll que anule el sticky.
@@ -94,10 +97,10 @@ export const Constellation = ({ onOpen }: ConstellationProps) => {
               <button
                 key={art.slug}
                 type="button"
-                data-cursor="Ver"
+                data-cursor={t('ui.cursor.view')}
                 onClick={(e) => onOpen(art, e.currentTarget)}
                 className="block w-full group pointer-events-auto focus-ring"
-                aria-label={`Ver ${art.title}`}
+                aria-label={t('ui.archive.viewArt', { title: art.title })}
               >
                 <Picture
                   slug={art.slug}

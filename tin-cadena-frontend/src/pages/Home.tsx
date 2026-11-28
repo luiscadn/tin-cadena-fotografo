@@ -10,6 +10,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { useAuth, useCart } from '../hooks'
+import { useI18n } from '../i18n'
 import { ARTWORKS, getArtwork, type Artwork } from '../lib/gallery'
 import type { CollectionKey } from '../data/site'
 import { startSmoothScroll, ScrollTrigger } from '../components/fx/motion'
@@ -32,6 +33,11 @@ export const Home = () => {
   const [filter, setFilter] = useState<CollectionKey | 'all'>('all')
   const [viewing, setViewing] = useState<{ art: Artwork; opener: HTMLElement | null } | null>(null)
   const open = useCallback((art: Artwork, opener: HTMLElement) => setViewing({ art, opener }), [])
+
+  const { dict } = useI18n()
+  useEffect(() => {
+    document.title = dict.meta.title
+  }, [dict])
 
   useEffect(() => startSmoothScroll(), [])
 

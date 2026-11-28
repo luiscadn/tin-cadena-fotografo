@@ -5,20 +5,21 @@ import {
   type ChangeEvent,
   type FormEvent,
 } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { useI18n } from '../../i18n'
+import { AuthLayout, Field, FormError, SubmitButton, SwitchLink } from './AuthLayout'
 import { useAuth } from '../../hooks'
 import type { LoginPayload } from '../../services/auth.service'
 
 export const LoginForm = () => {
   const navigate = useNavigate()
   const { login, loading, error } = useAuth()
+  const { t } = useI18n()
 
   const [formData, setFormData] = useState<LoginPayload>({
     username: '',
     password: '',
   })
-
-  const [showPassword, setShowPassword] = useState(false)
 
   const handleChange = (
     event: ChangeEvent<HTMLInputElement>,
@@ -45,101 +46,15 @@ export const LoginForm = () => {
   }
 
   return (
-    <main className="pm-auth-page">
-      <section className="pm-auth-card">
-        <div className="pm-brand">
-          <i className="bi bi-camera2 pm-brand-icon"></i>
-          <h1 className="pm-brand-title">TIN CADENA</h1>
-          <p className="pm-brand-subtitle">
-            FINE ART PHOTOGRAPHY · MIAMI
-          </p>
-        </div>
-
-        {error && (
-          <div className="pm-alert pm-alert-error">
-            <i className="bi bi-exclamation-circle"></i>
-            <span>{error}</span>
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-3">
-          <div className="pm-form-group">
-            <label
-              htmlFor="username"
-              className="pm-form-label"
-            >
-              Usuario
-            </label>
-
-            <input
-              id="username"
-              name="username"
-              type="text"
-              className="pm-form-control"
-              placeholder="Ingresa tu nombre de usuario"
-              autoComplete="username"
-              value={formData.username}
-              onChange={handleChange}
-              required
-              disabled={loading}
-            />
-          </div>
-
-          <div className="pm-form-group">
-            <label
-              htmlFor="password"
-              className="pm-form-label"
-            >
-              Contraseña
-            </label>
-
-            <div className="pm-password-wrapper">
-              <input
-                id="password"
-                name="password"
-                type={showPassword ? 'text' : 'password'}
-                className="pm-form-control"
-                placeholder="Ingresa tu contraseña"
-                autoComplete="current-password"
-                value={formData.password}
-                onChange={handleChange}
-                required
-                disabled={loading}
-              />
-
-              <button
-                type="button"
-                className="pm-password-button"
-                onClick={() =>
-                  setShowPassword((currentValue) => !currentValue)
-                }
-              >
-                {showPassword ? 'Ocultar' : 'Ver'}
-              </button>
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            className="pm-btn pm-btn-primary pm-btn-full"
-            disabled={loading}
-            style={{ marginTop: '1.25rem' }}
-          >
-            {loading ? 'Accediendo...' : 'Iniciar Sesión'}
-          </button>
-        </form>
-
-        <div className="pm-auth-footer">
-          ¿No tienes una cuenta?{' '}
-          <Link
-            to="/register"
-            className="pm-link"
-          >
-            Crear Cuenta
-          </Link>
-        </div>
-      </section>
-    </main>
+    <AuthLayout slug="luna-roja-sobre-brickell" title={t('auth.login.title')} lead={t('auth.login.lead')} metaTitle={t('meta.loginTitle')}>
+      {error && <FormError>{t('auth.errors.login')}</FormError>}
+      <form onSubmit={handleSubmit} className="space-y-8" noValidate={false}>
+        <Field id="username" label={t('auth.username')} type="text" placeholder={t('auth.login.usernamePh')} autoComplete="username" value={formData.username} onChange={handleChange} required disabled={loading} />
+        <Field id="password" label={t('auth.password')} reveal placeholder={t('auth.login.passwordPh')} autoComplete="current-password" value={formData.password} onChange={handleChange} required disabled={loading} />
+        <SubmitButton loading={loading} label={t('auth.login.submit')} loadingLabel={t('auth.login.loading')} />
+      </form>
+      <SwitchLink text={t('auth.login.switch')} to="/register" label={t('auth.login.switchLink')} />
+    </AuthLayout>
   )
 }
 

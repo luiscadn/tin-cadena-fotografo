@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "title": "Tin Cadena · Fine Art Photography · Design District, Miami",
+    "description": "Limited-edition fine art photography by Tin Cadena: Miami moons, wildlife, cities at night and horizons. Portraits and weddings from the Design District, Miami.",
+    "loginTitle": "Sign in · Tin Cadena",
+    "registerTitle": "Create account · Tin Cadena"
+  },
+  "studio": { "location": "Design District · Miami", "agenda": "Now booking 2027" },
+  "collections": {
+    "lunas": {
+      "name": "Miami Moons",
+      "tagline": "Night, when the moon grazes the city",
+      "story": "Some nights the moon rises huge and red, and for four minutes it rests on the towers of Brickell as if it belonged to the skyline. I work out the angle, the hour and the spot weeks in advance. After that, all that's left is to wait for the sky to cooperate."
+    },
+    "plumaje": {
+      "name": "Plumage",
+      "tagline": "Wildlife, a blink away",
+      "story": "A hummingbird beats its wings eighty times a second. To catch a single beat you have to stay still for hours, unhurried, with the patience of someone who knows the moment arrives when it wants to. Every piece in this series is one of those waits."
+    },
+    "ciudad": {
+      "name": "Night City",
+      "tagline": "Miami, New York, Lisbon — when the lights come on",
+      "story": "Cities have a second life that begins when the sun goes down. Bridges turn into lines of light, bays mirror every window. I photograph them like portraits: looking for the gesture that makes each one unique."
+    },
+    "horizontes": {
+      "name": "Horizons",
+      "tagline": "Sea, stone and light from the Mediterranean to the Atlantic",
+      "story": "The horizon is the one place where everything settles. Lighthouses, lone sailboats, a single tree in the middle of the plain. Images to look at slowly, made to breathe on a wall."
+    }
+  },
+  "copy": {
+    "preloader": ["There is a moment that never returns.", "I arrive a second early,", "and I stay a second longer."],
+    "hero": {
+      "eyebrow": "Fine art photography · Limited editions",
+      "services": [
+        { "label": "Portraits", "note": "New", "href": "#retratos" },
+        { "label": "Weddings", "note": "Booking 2027", "href": "#bodas" }
+      ]
+    },
+    "manifesto": "The wing that opens. The moon resting on a skyscraper. The look no one else saw. I don't photograph places: I photograph the present moment, the one that happens only once. Every work in this archive is that second, printed to stay with you.",
+    "constellation": { "caption": "Hunter of the present moment — Miami, FL" },
+    "archive": {
+      "eyebrow": "The Archive",
+      "title": "Limited-edition works",
+      "body": "Numbered, signed and accompanied by a certificate of authenticity. Once an edition sells out, the work is never printed again."
+    },
+    "promise": [
+      { "n": "I", "title": "Limited edition", "body": "Each work is printed a fixed number of times. Hand-signed, numbered and with a certificate in the collector's name." },
+      { "n": "II", "title": "Museum-grade print", "body": "Anti-glare TruLife® acrylic or ChromaLuxe® metal, with archival pigments made to last for generations." },
+      { "n": "III", "title": "See it on your wall", "body": "Before you decide, try the work at true scale in a real room. Or visit us in the Design District and see it in person." }
+    ],
+    "portraits": {
+      "eyebrow": "New · Portraits",
+      "title": "Portraits",
+      "body": "I photograph people the way I photograph a bird on its branch: never forcing the pose, waiting for the true gesture. Sessions at the Design District studio or out in the city, with natural light and time, unhurried.",
+      "detail": "Individual · Family · Editorial",
+      "cta": "Book a portrait",
+      "subject": "Portraits — inquiry"
+    },
+    "weddings": {
+      "eyebrow": "New · Weddings",
+      "title": "Weddings",
+      "body": "A wedding is a whole day of moments that never repeat: the trembling hand, the laugh nobody expected, the exact light of sunset. I follow them with the same patience I give a hummingbird — without interrupting, documenting what really happened.",
+      "detail": "Documentary coverage · Miami & destination",
+      "cta": "Book your wedding",
+      "subject": "Weddings — inquiry"
+    },
+    "studio": {
+      "eyebrow": "The Studio",
+      "title": "Design District, Miami",
+      "body": "Among galleries and architecture, the studio is where works are reviewed, signed and delivered. If you'd like to see a piece in person before taking it home, write to us and we'll arrange a private visit."
+    },
+    "contact": { "title": "Let's talk about your wall, your portrait or your wedding.", "cta": "Write to the studio" }
+  },
+  "ui": {
+    "lang": { "label": "Language", "es": "Español", "en": "English" },
+    "cursor": { "view": "View", "explore": "Explore", "write": "Write" },
+    "intro": { "label": "Introduction", "skip": "Skip intro" },
+    "nav": {
+      "menu": "Menu", "close": "Close", "home": "Tin Cadena, home", "account": "Account",
+      "login": "Sign in", "panel": "My panel", "bag": "Bag", "bagLabel": "Bag, {n} items",
+      "portraits": "Portraits", "weddings": "Weddings", "room": "See it in your room", "studio": "Studio", "contact": "Contact", "write": "Write to us"
+    },
+    "hero": { "collectionAlt": "{title}, {name} collection", "scroll": "Scroll" },
+    "manifesto": { "label": "Manifesto" },
+    "constellation": { "label": "Selected works" },
+    "archive": {
+      "filter": "Filter by collection", "all": "All", "view": "View", "mosaic": "Mosaic", "list": "List",
+      "works": "Works: ", "viewArt": "View {title}", "from": "from"
+    },
+    "viewer": {
+      "rail": "Works in this collection", "seeIn": "See in a ", "room": "room", "seeThe": "See the ", "work": "work",
+      "closeViewer": "Close viewer", "close": "Close", "prev": "Previous", "next": "Next",
+      "acquire": "Acquire", "acquireWork": "Acquire this work", "edition": "Edition of {n}",
+      "certBefore": "To register the certificate in your name,", "certLink": "sign in", "certAfter": "before checkout."
+    },
+    "configurator": {
+      "title": "Configure your piece", "material": "Material", "size": "Size", "base": "Base work", "sizeRow": "{size} size",
+      "total": "Total", "qty": "Quantity", "dec": "Decrease quantity", "inc": "Increase quantity",
+      "add": "Add to collection", "added": "Added to your bag: {qty} × {title}",
+      "materials": { "TruLife® Acrylic": "Anti-glare acrylic, gallery depth", "ChromaLuxe® Metal": "Dye-sublimated aluminum, satin finish" }
+    },
+    "room": {
+      "eyebrow": "Before you decide", "title1": "See it", "title2": "on your wall",
+      "body": "Choose material and size and see the work at scale in a real room, in its original proportions. What you see is what arrives at your home.",
+      "scale": "Scale simulation", "ambience": "Setting", "sala": "Living room", "lobby": "Lobby",
+      "alt": "{title} in {room}, {size} size"
+    },
+    "footer": { "tagline": "Fine art photography", "email": "Email", "private": "Private access" }
+  },
+  "auth": {
+    "back": "Back to site",
+    "eyebrow": "Private access",
+    "aside": "Private collection · certificates · orders",
+    "username": "Username", "password": "Password", "email": "Email",
+    "firstName": "First name", "lastName": "Last name",
+    "show": "Show", "hide": "Hide", "showPassword": "Show password", "hidePassword": "Hide password",
+    "login": {
+      "title": "Welcome back",
+      "lead": "Sign in to see your works, certificates and orders.",
+      "usernamePh": "Your username", "passwordPh": "Your password",
+      "submit": "Sign in", "loading": "Signing in…",
+      "switch": "Don't have an account?", "switchLink": "Create account"
+    },
+    "register": {
+      "title": "Create account",
+      "lead": "Register your collection and receive each work's certificate in your name.",
+      "firstNamePh": "First name", "lastNamePh": "Last name", "usernamePh": "Choose a username",
+      "emailPh": "you@email.com", "passwordPh": "At least 6 characters",
+      "submit": "Create account", "loading": "Creating account…",
+      "switch": "Already have an account?", "switchLink": "Sign in"
+    },
+    "errors": {
+      "register": "Registration failed. Please check your details.",
+      "generic": "Something went wrong. Please try again.",
+      "login": "Incorrect username or password."
+    }
+  }
+}

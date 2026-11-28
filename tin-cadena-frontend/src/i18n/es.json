@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "title": "Tin Cadena · Fotografía de autor · Design District, Miami",
+    "description": "Obras fotográficas de Tin Cadena en edición limitada: lunas de Miami, fauna salvaje, ciudades nocturnas y horizontes. Retratos y bodas desde el Design District, Miami.",
+    "loginTitle": "Iniciar sesión · Tin Cadena",
+    "registerTitle": "Crear cuenta · Tin Cadena"
+  },
+  "studio": { "location": "Design District · Miami", "agenda": "Agenda 2027 abierta" },
+  "collections": {
+    "lunas": {
+      "name": "Lunas de Miami",
+      "tagline": "La noche, cuando la luna roza la ciudad",
+      "story": "Hay noches en que la luna sale enorme, roja, y durante cuatro minutos se apoya en los edificios de Brickell como si fuera parte del skyline. Calculo el ángulo, la hora y el lugar con semanas de anticipación. Después, solo queda esperar que el cielo coopere."
+    },
+    "plumaje": {
+      "name": "Plumaje",
+      "tagline": "Fauna salvaje, a un parpadeo de distancia",
+      "story": "Un colibrí bate sus alas ochenta veces por segundo. Para atrapar una sola, hay que quedarse quieto horas, sin prisa, con la paciencia de quien sabe que el instante llega cuando quiere. Cada pieza de esta serie es una de esas esperas."
+    },
+    "ciudad": {
+      "name": "Ciudad Nocturna",
+      "tagline": "Miami, Nueva York, Lisboa — cuando se encienden",
+      "story": "Las ciudades tienen una segunda vida que empieza cuando se apaga el sol. Puentes que se vuelven líneas de luz, bahías que copian cada ventana. Las fotografío como retratos: buscando el gesto que las hace únicas."
+    },
+    "horizontes": {
+      "name": "Horizontes",
+      "tagline": "Mar, piedra y luz del Mediterráneo al Atlántico",
+      "story": "El horizonte es el único lugar donde todo se calma. Faros, veleros solitarios, un árbol en medio de la llanura. Imágenes para mirar despacio, pensadas para respirar en una pared."
+    }
+  },
+  "copy": {
+    "preloader": ["Hay un instante que no vuelve.", "Llego un segundo antes,", "y me quedo un segundo después."],
+    "hero": {
+      "eyebrow": "Fotografía de autor · Ediciones limitadas",
+      "services": [
+        { "label": "Retratos", "note": "Nuevo", "href": "#retratos" },
+        { "label": "Bodas", "note": "Agenda 2027", "href": "#bodas" }
+      ]
+    },
+    "manifesto": "El ala que se abre. La luna que se apoya sobre un rascacielos. La mirada que nadie más vio. No fotografío lugares: fotografío el momento presente, ese que ocurre una sola vez. Cada obra de este archivo es ese segundo, impreso para quedarse contigo.",
+    "constellation": { "caption": "Cazador del instante presente — Miami, FL" },
+    "archive": {
+      "eyebrow": "El Archivo",
+      "title": "Obras en edición limitada",
+      "body": "Numeradas, firmadas y acompañadas de certificado de autenticidad. Cuando una edición se agota, la obra no vuelve a imprimirse."
+    },
+    "promise": [
+      { "n": "I", "title": "Edición limitada", "body": "Cada obra se imprime un número fijo de veces. Firmada a mano, numerada y con certificado a nombre del coleccionista." },
+      { "n": "II", "title": "Impresión de museo", "body": "Acrílico TruLife® antirreflejo o metal ChromaLuxe®, con pigmentos de archivo pensados para durar generaciones." },
+      { "n": "III", "title": "Véala en su pared", "body": "Antes de decidir, pruebe la obra a escala real en una sala. O visítenos en el Design District y véala en persona." }
+    ],
+    "portraits": {
+      "eyebrow": "Nuevo · Retratos",
+      "title": "Retratos",
+      "body": "Fotografío personas como fotografío a un ave en su rama: sin forzar la pose, esperando el gesto verdadero. Sesiones en el estudio del Design District o en la ciudad, con luz natural y tiempo, sin prisa.",
+      "detail": "Individuales · Familia · Editorial",
+      "cta": "Reservar retratos",
+      "subject": "Retratos — consulta"
+    },
+    "weddings": {
+      "eyebrow": "Nuevo · Bodas",
+      "title": "Bodas",
+      "body": "Una boda es un día entero de instantes que no se repiten: la mano que tiembla, la risa que nadie esperaba, la luz exacta del atardecer. Los persigo con la misma paciencia con la que espero a un colibrí, sin interrumpir, documentando lo que de verdad pasó.",
+      "detail": "Cobertura documental · Miami y destino",
+      "cta": "Reservar bodas",
+      "subject": "Bodas — consulta"
+    },
+    "studio": {
+      "eyebrow": "El Estudio",
+      "title": "Design District, Miami",
+      "body": "Entre galerías y arquitectura, el estudio es donde las obras se revisan, se firman y se entregan. Si prefiere ver una pieza en persona antes de llevarla a casa, escríbanos y coordinamos una visita privada."
+    },
+    "contact": { "title": "Hablemos de su pared, su retrato o su boda.", "cta": "Escribir al estudio" }
+  },
+  "ui": {
+    "lang": { "label": "Idioma", "es": "Español", "en": "English" },
+    "cursor": { "view": "Ver", "explore": "Explorar", "write": "Escribir" },
+    "intro": { "label": "Introducción", "skip": "Saltar intro" },
+    "nav": {
+      "menu": "Menú", "close": "Cerrar", "home": "Tin Cadena, inicio", "account": "Cuenta",
+      "login": "Ingresar", "panel": "Mi panel", "bag": "Bolsa", "bagLabel": "Bolsa, {n} artículos",
+      "portraits": "Retratos", "weddings": "Bodas", "room": "Ver en su sala", "studio": "Estudio", "contact": "Contacto", "write": "Escríbanos"
+    },
+    "hero": { "collectionAlt": "{title}, colección {name}", "scroll": "Desliza" },
+    "manifesto": { "label": "Manifiesto" },
+    "constellation": { "label": "Selección de obras" },
+    "archive": {
+      "filter": "Filtrar por colección", "all": "Todas", "view": "Vista", "mosaic": "Mosaico", "list": "Lista",
+      "works": "Obras: ", "viewArt": "Ver {title}", "from": "desde"
+    },
+    "viewer": {
+      "rail": "Obras de la colección", "seeIn": "Ver en una ", "room": "sala", "seeThe": "Ver la ", "work": "obra",
+      "closeViewer": "Cerrar visor", "close": "Cerrar", "prev": "Anterior", "next": "Siguiente",
+      "acquire": "Adquirir", "acquireWork": "Adquirir obra", "edition": "Edición de {n}",
+      "certBefore": "Para registrar el certificado a su nombre,", "certLink": "inicie sesión", "certAfter": "antes de pagar."
+    },
+    "configurator": {
+      "title": "Configure su obra", "material": "Material", "size": "Formato", "base": "Obra base", "sizeRow": "Formato {size}",
+      "total": "Total", "qty": "Cantidad", "dec": "Disminuir cantidad", "inc": "Aumentar cantidad",
+      "add": "Añadir a la colección", "added": "Añadida a su bolsa: {qty} × {title}",
+      "materials": { "TruLife® Acrylic": "Acrílico antirreflejo, profundidad de galería", "ChromaLuxe® Metal": "Aluminio sublimado, acabado satinado" }
+    },
+    "room": {
+      "eyebrow": "Antes de decidir", "title1": "Véala", "title2": "en su pared",
+      "body": "Elija material y formato y vea la obra a escala en una sala real, con su proporción original. Lo que ve es lo que llega a su casa.",
+      "scale": "Simulación a escala", "ambience": "Ambiente", "sala": "Sala", "lobby": "Lobby",
+      "alt": "{title} en {room}, formato {size}"
+    },
+    "footer": { "tagline": "Fotografía de autor", "email": "Correo", "private": "Acceso privado" }
+  },
+  "auth": {
+    "back": "Volver al sitio",
+    "eyebrow": "Acceso privado",
+    "aside": "Colección privada · certificados · pedidos",
+    "username": "Usuario", "password": "Contraseña", "email": "Correo electrónico",
+    "firstName": "Nombre", "lastName": "Apellido",
+    "show": "Ver", "hide": "Ocultar", "showPassword": "Mostrar contraseña", "hidePassword": "Ocultar contraseña",
+    "login": {
+      "title": "Bienvenido de nuevo",
+      "lead": "Ingrese para ver sus obras, certificados y pedidos.",
+      "usernamePh": "Su nombre de usuario", "passwordPh": "Su contraseña",
+      "submit": "Iniciar sesión", "loading": "Accediendo…",
+      "switch": "¿Aún no tiene cuenta?", "switchLink": "Crear cuenta"
+    },
+    "register": {
+      "title": "Crear cuenta",
+      "lead": "Registre su colección y reciba el certificado de cada obra a su nombre.",
+      "firstNamePh": "Nombre", "lastNamePh": "Apellido", "usernamePh": "Elija un nombre de usuario",
+      "emailPh": "usted@correo.com", "passwordPh": "Mínimo 6 caracteres",
+      "submit": "Crear cuenta", "loading": "Creando cuenta…",
+      "switch": "¿Ya tiene cuenta?", "switchLink": "Iniciar sesión"
+    },
+    "errors": {
+      "register": "Error en el registro. Verifique los datos ingresados.",
+      "generic": "Ocurrió un error. Inténtelo de nuevo.",
+      "login": "Usuario o contraseña incorrectos."
+    }
+  }
+}

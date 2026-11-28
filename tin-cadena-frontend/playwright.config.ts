@@ -12,6 +12,8 @@ export default defineConfig({
   reporter: [['list'], ['json', { outputFile: 'qa/report/results.json' }], ['html', { outputFolder: 'qa/report/html', open: 'never' }]],
   use: {
     baseURL: `http://localhost:${PORT}`,
+    // la SPEC está escrita para el sitio en español; con i18n, el idioma sale de navigator.language
+    locale: 'es-ES',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },

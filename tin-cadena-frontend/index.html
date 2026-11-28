@@ -13,6 +13,7 @@
     <meta name="theme-color" content="#0f0e0c" />
 
     <!-- recarga siempre desde arriba: sin restauración automática del navegador -->
+    <script>try{var l=localStorage.getItem("tc:lang");if(l!=="es"&&l!=="en")l=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase().indexOf("es")===0?"es":"en";document.documentElement.lang=l}catch(e){}</script>
     <script>try{history.scrollRestoration="manual";if(!location.hash)window.scrollTo(0,0)}catch(e){}</script>
     <!-- primera obra del hero: se descarga durante el intro, en paralelo -->
     <link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesizes="100vw" imagesrcset="/gallery/ascenso-nocturno-640.avif 640w, /gallery/ascenso-nocturno-1280.avif 1280w, /gallery/ascenso-nocturno-2048.avif 2048w">

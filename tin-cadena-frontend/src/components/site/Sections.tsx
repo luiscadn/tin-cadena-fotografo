@@ -5,7 +5,8 @@
 
 import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
-import { COPY, STUDIO } from '../../data/site'
+import { useSite } from '../../hooks/useSite'
+import { useI18n } from '../../i18n'
 import { imageUrl, type Artwork, getArtwork } from '../../lib/gallery'
 import { gsap, prefersReducedMotion } from '../fx/motion'
 import { Picture } from '../fx/Picture'
@@ -48,6 +49,7 @@ const Line = ({ children, className = '' }: { children: ReactNode; className?: s
 /* ───────────────────────── Promesa ───────────────────────── */
 
 export const Promise3 = () => {
+  const { COPY } = useSite()
   const ref = useRef<HTMLElement>(null)
   useReveal(ref)
   return (
@@ -73,6 +75,8 @@ interface ServiceProps {
   title: string
   body: string
   detail: string
+  cta: string
+  subject: string
   fillSlug: string
   sideSlug: string
   flip?: boolean
@@ -83,7 +87,8 @@ interface ServiceProps {
  * que se desplaza con el scroll. Retratos usa la mirada del halcón; Bodas, el
  * "Diálogo" de dos aves: la misma paciencia, ahora con personas.
  */
-const Service = ({ id, eyebrow, title, body, detail, fillSlug, sideSlug, flip }: ServiceProps) => {
+const Service = ({ id, eyebrow, title, body, detail, cta, subject, fillSlug, sideSlug, flip }: ServiceProps) => {
+  const { STUDIO } = useSite()
   const ref = useRef<HTMLElement>(null)
   useReveal(ref)
 
@@ -139,10 +144,10 @@ const Service = ({ id, eyebrow, title, body, detail, fillSlug, sideSlug, flip }:
             <p className="font-serif-text text-xl sm:text-2xl leading-relaxed text-[#e9e3d6]">{body}</p>
             <p className="mt-6 text-[10px] uppercase tracking-[0.3em] text-[#a49c8e]">{detail}</p>
             <a
-              href={`mailto:${STUDIO.email}?subject=${encodeURIComponent(`${title} — consulta`)}`}
+              href={`mailto:${STUDIO.email}?subject=${encodeURIComponent(subject)}`}
               className="hover-roll mt-10 inline-flex items-center gap-4 border border-white/30 rounded-full px-7 py-4 text-[11px] uppercase tracking-[0.25em] hover:bg-[#f4efe4] hover:text-[#0f0e0c] transition-colors duration-500"
             >
-              <RollText text={`Reservar ${title.toLowerCase()}`} />
+              <RollText text={cta} />
               <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -152,17 +157,20 @@ const Service = ({ id, eyebrow, title, body, detail, fillSlug, sideSlug, flip }:
   )
 }
 
-export const Portraits = () => (
-  <Service id="retratos" {...COPY.portraits} fillSlug="mirada-de-halcon" sideSlug="noche-felina" />
-)
+export const Portraits = () => {
+  const { COPY } = useSite()
+  return <Service id="retratos" {...COPY.portraits} fillSlug="mirada-de-halcon" sideSlug="noche-felina" />
+}
 
-export const Weddings = () => (
-  <Service id="bodas" {...COPY.weddings} fillSlug="campo-de-tulipanes" sideSlug="dialogo" flip />
-)
+export const Weddings = () => {
+  const { COPY } = useSite()
+  return <Service id="bodas" {...COPY.weddings} fillSlug="campo-de-tulipanes" sideSlug="dialogo" flip />
+}
 
 /* ───────────────────────── Sala ───────────────────────── */
 
 export const RoomCallout = ({ art }: { art: Artwork }) => {
+  const { t } = useI18n()
   const ref = useRef<HTMLElement>(null)
   const [size, setSize] = useState<Size>('Statement')
   const [material, setMaterial] = useState<Material>('TruLife® Acrylic')
@@ -175,17 +183,17 @@ export const RoomCallout = ({ art }: { art: Artwork }) => {
     <section id="sala" ref={ref} className="bg-[#161411] text-[#f4efe4] px-5 sm:px-10 py-28">
       <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-4">
-          <p className="text-[10px] uppercase tracking-[0.35em] text-ember mb-4">Antes de decidir</p>
+          <p className="text-[10px] uppercase tracking-[0.35em] text-ember mb-4">{t('ui.room.eyebrow')}</p>
           <h2 className="font-display uppercase text-[clamp(2.4rem,4.5vw,4rem)] leading-[0.95]">
-            <Line>Véala</Line>
-            <Line>en su pared</Line>
+            <Line>{t('ui.room.title1')}</Line>
+            <Line>{t('ui.room.title2')}</Line>
           </h2>
           <p className="mt-6 font-serif-text text-lg leading-relaxed text-[#c9c2b4]">
-            Elija material y formato y vea la obra a escala en una sala real, con su proporción original. Lo que ve es lo que llega a su casa.
+            {t('ui.room.body')}
           </p>
           <div className="mt-8 space-y-4">
             <RadioGroup<Size>
-              label="Formato"
+              label={t('ui.configurator.size')}
               testId="size-group"
               value={size}
               onChange={setSize}
@@ -194,7 +202,7 @@ export const RoomCallout = ({ art }: { art: Artwork }) => {
               optionClassName={opt}
             />
             <RadioGroup<Material>
-              label="Material"
+              label={t('ui.configurator.material')}
               testId="material-group"
               value={material}
               onChange={setMaterial}
@@ -215,6 +223,8 @@ export const RoomCallout = ({ art }: { art: Artwork }) => {
 /* ───────────────────── Estudio + contacto + pie ───────────────────── */
 
 export const StudioAndFooter = () => {
+  const { t } = useI18n()
+  const { COPY, STUDIO } = useSite()
   const ref = useRef<HTMLElement>(null)
   useReveal(ref)
 
@@ -257,7 +267,7 @@ export const StudioAndFooter = () => {
           </h3>
           <a
             href={`mailto:${STUDIO.email}`}
-            data-cursor="Escribir"
+            data-cursor={t('ui.cursor.write')}
             className="hover-roll shrink-0 inline-flex items-center gap-4 bg-[#0f0e0c] text-[#f4efe4] rounded-full px-8 py-5 text-[11px] uppercase tracking-[0.25em] hover:bg-ember transition-colors duration-500"
           >
             <RollText text={COPY.contact.cta} />
@@ -275,16 +285,16 @@ export const StudioAndFooter = () => {
           ))}
         </div>
         <div className="mt-6 flex flex-col sm:flex-row justify-between gap-3 text-[10px] uppercase tracking-[0.25em] text-[#5c5448]">
-          <span>© {new Date().getFullYear()} Tin Cadena · Fotografía de autor</span>
+          <span>© {new Date().getFullYear()} Tin Cadena · {t('ui.footer.tagline')}</span>
           <span className="flex gap-6">
             <a href={STUDIO.instagram} target="_blank" rel="noreferrer" className="hover:text-ember-ink focus-ring">
               Instagram
             </a>
             <a href={`mailto:${STUDIO.email}`} className="hover:text-ember-ink focus-ring">
-              Correo
+              {t('ui.footer.email')}
             </a>
             <Link to="/login" className="hover:text-ember-ink focus-ring">
-              Acceso privado
+              {t('ui.footer.private')}
             </Link>
           </span>
         </div>

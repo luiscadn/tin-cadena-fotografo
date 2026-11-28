@@ -7,7 +7,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Chars } from './Chars'
 import { gsap, lockScroll, prefersReducedMotion } from './motion'
-import { COPY } from '../../data/site'
+import { useI18n } from '../../i18n'
 
 const SEEN_KEY = 'tc:intro-seen'
 
@@ -24,6 +24,7 @@ interface PreloaderProps {
 }
 
 export const Preloader = ({ onDone }: PreloaderProps) => {
+  const { t, dict } = useI18n()
   const root = useRef<HTMLDivElement>(null)
   const counter = useRef<HTMLSpanElement>(null)
   const tl = useRef<gsap.core.Timeline | null>(null)
@@ -88,11 +89,11 @@ export const Preloader = ({ onDone }: PreloaderProps) => {
       className="fixed inset-0 z-[150] bg-[#0f0e0c] text-[#f4efe4] flex flex-col"
       style={{ clipPath: 'inset(0% 0% 0% 0%)' }}
       role="dialog"
-      aria-label="Introducción"
+      aria-label={t('ui.intro.label')}
     >
       <div data-pre-text className="flex-1 flex items-center justify-center px-6">
         <p className="font-display text-[clamp(1.6rem,4.2vw,3.6rem)] leading-[1.15] text-center max-w-4xl">
-          {COPY.preloader.map((line, i) => (
+          {dict.copy.preloader.map((line, i) => (
             <span key={i} className={`block ${i === 0 ? 'italic text-[#f4efe4]' : 'text-[#c9c2b4]'}`}>
               <Chars text={line} />
             </span>
@@ -107,7 +108,7 @@ export const Preloader = ({ onDone }: PreloaderProps) => {
           onClick={skip}
           className="uppercase tracking-[0.3em] border border-white/20 px-4 py-2 hover:bg-[#f4efe4] hover:text-black transition-colors"
         >
-          Saltar intro
+          {t('ui.intro.skip')}
         </button>
         <span className="font-mono tabular-nums">
           <span ref={counter}>000</span>
