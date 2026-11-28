@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(tin-cadena-frontend/qa/e2e/**)",
+      "Edit(tin-cadena-frontend/qa/briefs/**)",
+      "Edit(tin-cadena-frontend/qa/SPEC.md)",
+      "Edit(tin-cadena-frontend/qa/CONTRACT.md)",
+      "Edit(tin-cadena-frontend/qa/tests.lock)"
+    ]
+  }
+}

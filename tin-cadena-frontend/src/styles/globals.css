@@ -536,3 +536,197 @@ textarea {
     flex-direction: column;
   }
 }
+/* =========================================
+   SITIO PÚBLICO — efectos editoriales
+   Curvas: expo-out (0.16,1,0.3,1) para entradas,
+   in-out (0.77,0,0.175,1) para cortinas.
+   ========================================= */
+
+.site {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
+  background: #0f0e0c;
+  color: #f4efe4;
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+}
+
+.site button,
+.site input,
+.site select,
+.site textarea {
+  font-family: inherit;
+}
+
+.site h1,
+.site h2,
+.site h3 {
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+
+.site .font-display {
+  font-family: 'Cormorant', 'Cormorant Garamond', Georgia, serif;
+  font-weight: 300;
+}
+
+.site ::selection {
+  background: #e0633a;
+  color: #0f0e0c;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Cursor personalizado: solo oculta el nativo sobre zonas interactivas de obra */
+html.has-cursor [data-cursor] {
+  cursor: none;
+}
+
+/* Grano de película (Esquire) */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 140;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-4%, 3%); }
+  40% { transform: translate(3%, -5%); }
+  60% { transform: translate(-6%, -2%); }
+  80% { transform: translate(5%, 4%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Letter roll (Ethan W.): capa A sube, capa B entra desde abajo */
+.roll { display: inline-block; }
+.roll__line { display: inline-flex; overflow: hidden; vertical-align: top; }
+.roll__char { position: relative; display: inline-block; }
+.roll__a,
+.roll__b {
+  display: inline-block;
+  transition: transform 0.55s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+  transition-delay: calc(var(--i) * 18ms);
+}
+.roll__b { position: absolute; left: 0; top: 0; transform: translateY(110%); }
+.hover-roll:hover .roll__a,
+.hover-roll:focus-visible .roll__a { transform: translateY(-110%); }
+.hover-roll:hover .roll__b,
+.hover-roll:focus-visible .roll__b { transform: translateY(0); }
+
+/* Hero: letras del ítem activo hacen un pequeño "roll" con color */
+.hero-word [data-hero-char] {
+  transition: color 0.6s var(--ease-out), font-style 0.6s;
+}
+.hero-item:not(.is-active) .hero-word { color: rgba(244, 239, 228, 0.55); }
+.hero-item.is-active .hero-word { color: #f4efe4; }
+.hero-item { transition: transform 0.8s var(--ease-out); }
+.hero-item.is-active { transform: translateX(0.6vw); }
+
+.dwell {
+  animation: dwell var(--dwell, 6000ms) cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+@keyframes dwell {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.kenburns img {
+  animation: kenburns 9s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+}
+@keyframes kenburns {
+  from { transform: scale(1.12); }
+  to { transform: scale(1.02); }
+}
+
+/* Menú a pantalla completa: cortina desde el centro + líneas desde máscara */
+.menu {
+  clip-path: inset(50% 0 50% 0);
+  visibility: hidden;
+  transition:
+    clip-path 0.85s var(--ease-curtain, cubic-bezier(0.77, 0, 0.175, 1)),
+    visibility 0s linear 0.85s;
+  pointer-events: none;
+}
+.menu.is-open {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition:
+    clip-path 0.85s var(--ease-curtain, cubic-bezier(0.77, 0, 0.175, 1)),
+    visibility 0s;
+  pointer-events: auto;
+}
+.menu__mask { display: block; overflow: hidden; padding-bottom: 0.05em; }
+.menu__line {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 0.4s cubic-bezier(0.55, 0, 1, 0.45);
+}
+.menu.is-open .menu__line {
+  transform: translateY(0);
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s);
+}
+
+/* Texto relleno con fotografía */
+.fill-text {
+  background-size: cover;
+  background-position: 50% 0%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Retícula asimétrica del archivo */
+@media (min-width: 768px) {
+  .archive-tile {
+    grid-column: var(--col) / span var(--span);
+    margin-top: var(--offset);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain,
+  .kenburns img,
+  .dwell,
+  .animate-scrollhint { animation: none !important; }
+  .menu, .menu__line, .roll__a, .roll__b { transition: none !important; }
+}
+
+/* Constelación: columnas más anchas en móvil */
+.constellation-col { left: var(--mleft); width: 29vw; }
+@media (min-width: 768px) {
+  .constellation-col { left: var(--left); width: var(--w); }
+}
+
+/* Indicador de foco del sitio (SPEC 6.7 / 9.6): ascua, nunca el azul del navegador */
+.site :focus-visible,
+.focus-ring:focus-visible {
+  outline: 2px solid #e0633a;
+  outline-offset: 3px;
+}
+.site .focus-ring:focus {
+  outline: 2px solid #e0633a;
+  outline-offset: 3px;
+}
+.cursor-label::after {
+  content: attr(data-label);
+}
